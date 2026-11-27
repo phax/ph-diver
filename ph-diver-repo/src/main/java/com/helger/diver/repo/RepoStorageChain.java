@@ -205,6 +205,41 @@ public class RepoStorageChain implements IRepoStorageBase
     return null;
   }
 
+  @Nullable
+  public byte [] readHashValue (@NonNull final RepoStorageKey aKey)
+  {
+    ValueEnforcer.notNull (aKey, "Key");
+
+    if (LOGGER.isDebugEnabled ())
+      LOGGER.debug ("Trying to read hash value of '" +
+                    aKey.getPath () +
+                    "' from " +
+                    m_aReadingStorages.getAllMapped (IRepoStorage::getRepoTypeID));
+
+    for (final IRepoStorage aReadStorage : m_aReadingStorages)
+    {
+      // Try to read hash value
+      final byte [] aHashValue = aReadStorage.readHashValue (aKey);
+      if (aHashValue != null)
+      {
+        if (LOGGER.isDebugEnabled ())
+          LOGGER.debug ("Successfully read hash value of '" +
+                        aKey.getPath () +
+                        "' from " +
+                        aReadStorage.getRepoTypeID ());
+        return aHashValue;
+      }
+
+      // else try reading from next repo
+    }
+
+    // Not found in any storage
+    if (LOGGER.isDebugEnabled ())
+      LOGGER.debug ("Failed to read hash value of '" + aKey.getPath () + "' from any of the contained storages");
+
+    return null;
+  }
+
   @NonNull
   @ReturnsMutableObject
   public static RepoStorageChain of (@NonNull @Nonempty final IRepoStorage... aStorages)

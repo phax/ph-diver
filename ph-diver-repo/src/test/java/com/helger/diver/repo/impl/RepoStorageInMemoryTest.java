@@ -16,6 +16,7 @@
  */
 package com.helger.diver.repo.impl;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
@@ -23,6 +24,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.junit.Test;
@@ -33,6 +35,7 @@ import com.helger.diver.api.version.DVRVersionException;
 import com.helger.diver.repo.ERepoDeletable;
 import com.helger.diver.repo.ERepoHashState;
 import com.helger.diver.repo.ERepoWritable;
+import com.helger.diver.repo.IRepoStorage;
 import com.helger.diver.repo.IRepoStorageReadItem;
 import com.helger.diver.repo.RepoStorageContentByteArray;
 import com.helger.diver.repo.RepoStorageContentHelper;
@@ -61,6 +64,7 @@ public final class RepoStorageInMemoryTest
                                                                                              "1"), ".txt");
     // Ensure not existing
     assertNull (aRepo.read (aKey));
+    assertNull (aRepo.readHashValue (aKey));
 
     final String sUploadedPayload = "bla-" + ThreadLocalRandom.current ().nextInt ();
 
@@ -82,6 +86,14 @@ public final class RepoStorageInMemoryTest
       assertEquals (sUploadedPayload, RepoStorageContentHelper.getAsUtf8String (aItem.getContent ()));
       assertSame (ERepoHashState.VERIFIED_MATCHING, aItem.getHashState ());
 
+      // Read only the hash value
+      final byte [] aHashValue = aRepo.readHashValue (aKey);
+      assertNotNull (aHashValue);
+      assertArrayEquals (aItem.getExpectedDigest (), aHashValue);
+      assertArrayEquals (IRepoStorage.DEFAULT_MD_ALGORITHM.createMessageDigest ()
+                                                         .digest (sUploadedPayload.getBytes (StandardCharsets.UTF_8)),
+                         aHashValue);
+
       // Delete
       eSuccess = aRepo.delete (aKey);
       assertTrue (eSuccess.isSuccess ());
@@ -95,6 +107,7 @@ public final class RepoStorageInMemoryTest
       // Read again
       aItem = aRepo.read (aKey);
       assertNull (aItem);
+      assertNull (aRepo.readHashValue (aKey));
     }
     finally
     {
@@ -126,6 +139,7 @@ public final class RepoStorageInMemoryTest
     assertNotNull (aItem);
     assertEquals (sUploadedPayload, RepoStorageContentHelper.getAsUtf8String (aItem.getContent ()));
     assertSame (ERepoHashState.NOT_VERIFIED, aItem.getHashState ());
+    assertNull (aRepo.readHashValue (aKey));
 
     // Throws exception
     aRepo.write (aKey, RepoStorageContentByteArray.ofUtf8 ("something else"));

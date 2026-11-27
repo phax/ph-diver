@@ -47,6 +47,7 @@ Dependencies flow left-to-right: `api` <- `repo` <- `repo-config` <- `repo-http`
 - `AbstractRepoStorage` / `AbstractRepoStorageWithToc` (base implementations)
 - Concrete: `RepoStorageInMemory`, `RepoStorageLocalFileSystem`, `RepoStorageHttp`, `RepoStorageS3`
 - `RepoStorageChain` composes multiple repositories into a chain
+- Each item is stored with a hex-encoded SHA-256 sidecar (`<path>.sha256`). `read` verifies it if `isVerifyHashOnRead`; `readHashValue` (since 4.5.0) reads only the decoded sidecar, without the content
 
 **Pseudo-versions:** `oldest`, `latest`, `latest-release` are resolved at runtime via SPI (`IDVRPseudoVersionRegistrarSPI`).
 

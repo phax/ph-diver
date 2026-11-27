@@ -44,4 +44,18 @@ public interface IRepoStorageBase
    */
   @Nullable
   IRepoStorageReadItem read (@NonNull RepoStorageKey aKey);
+
+  /**
+   * Read only the stored hash value of the provided key from the underlying storage, without reading
+   * the content itself. The hash value is read independently of any "verify hash on read" setting.
+   *
+   * @param aKey
+   *        The key of the content to read the hash value for. This is the key of the content itself,
+   *        not the key of the hash value. May not be <code>null</code>.
+   * @return The decoded hash value bytes or <code>null</code> if no hash value is stored for the
+   *         provided key.
+   * @since 4.5.0
+   */
+  @Nullable
+  byte [] readHashValue (@NonNull RepoStorageKey aKey);
 }

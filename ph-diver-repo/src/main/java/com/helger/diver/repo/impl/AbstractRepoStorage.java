@@ -165,6 +165,41 @@ public abstract class AbstractRepoStorage <IMPLTYPE extends AbstractRepoStorage 
   }
 
   @Nullable
+  private byte [] _readHashValue (@NonNull final RepoStorageKey aKey)
+  {
+    // Read the stored hash digest
+    byte [] aRepoDigest = StreamHelper.getAllBytes (_getInputStreamWithAudit (aKey.getKeyHashSha256 ()));
+    if (aRepoDigest == null)
+    {
+      // Should already be logged in getInputStream
+      if (LOGGER.isDebugEnabled ())
+        LOGGER.debug ("Failed to read digest value from " + aKey.getPath ());
+    }
+    else
+    {
+      // Do hex decoding
+      try
+      {
+        aRepoDigest = StringHex.getHexDecoded (aRepoDigest);
+      }
+      catch (final IllegalArgumentException ex)
+      {
+        // TODO remove when everything is updated
+        // Invalid digest - maybe not hex encoded (legacy)
+      }
+    }
+    return aRepoDigest;
+  }
+
+  @Nullable
+  public final byte [] readHashValue (@NonNull final RepoStorageKey aKey)
+  {
+    ValueEnforcer.notNull (aKey, "Key");
+
+    return _readHashValue (aKey);
+  }
+
+  @Nullable
   public final IRepoStorageReadItem read (@NonNull final RepoStorageKey aKey)
   {
     ValueEnforcer.notNull (aKey, "Key");
@@ -179,26 +214,7 @@ public abstract class AbstractRepoStorage <IMPLTYPE extends AbstractRepoStorage 
       if (isVerifyHashOnRead ())
       {
         // Read the expected hash digest
-        aRepoDigest = StreamHelper.getAllBytes (_getInputStreamWithAudit (aKey.getKeyHashSha256 ()));
-        if (aRepoDigest == null)
-        {
-          // Should already be logged in getInputStream
-          if (LOGGER.isDebugEnabled ())
-            LOGGER.debug ("Failed to read digest value from " + aKey.getPath ());
-        }
-        else
-        {
-          // Do hex decoding
-          try
-          {
-            aRepoDigest = StringHex.getHexDecoded (aRepoDigest);
-          }
-          catch (final IllegalArgumentException ex)
-          {
-            // TODO remove when everything is updated
-            // Invalid digest - maybe not hex encoded (legacy)
-          }
-        }
+        aRepoDigest = _readHashValue (aKey);
 
         // The message digest to be calculated while reading
         final MessageDigest aMD = m_eMDAlgo.createMessageDigest ();
