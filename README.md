@@ -408,7 +408,7 @@ Alternate usage as a Maven BOM in the `<dependencyManagement>` section:
 
 # News and Noteworthy
 
-v4.5.0 - work in progress
+v4.5.0 - 2026-11-28
 * Added `IRepoStorageBase.readHashValue (RepoStorageKey)` to read only the stored hash value of a resource without reading its content.
   This is a breaking change for custom implementations of `IRepoStorageBase` and `IRepoStorage` that do not extend `AbstractRepoStorage`
 
