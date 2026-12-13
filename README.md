@@ -408,6 +408,10 @@ Alternate usage as a Maven BOM in the `<dependencyManagement>` section:
 
 # News and Noteworthy
 
+v4.5.1 - work in progress
+* Requires at least ph-commons 12.9.2
+* Added the new class `CDiverVersion` in `ph-diver-api` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-diver-version.properties`
+
 v4.5.0 - 2026-11-28
 * Added `IRepoStorageBase.readHashValue (RepoStorageKey)` to read only the stored hash value of a resource without reading its content.
   This is a breaking change for custom implementations of `IRepoStorageBase` and `IRepoStorage` that do not extend `AbstractRepoStorage`

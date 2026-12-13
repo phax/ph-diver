@@ -64,3 +64,7 @@ Dependencies flow left-to-right: `api` <- `repo` <- `repo-config` <- `repo-http`
 ## CI
 
 GitHub Actions runs on every push, testing against Java 17, 21, and 25. Snapshot deployment to Maven Central happens only on Java 17 builds.
+
+## Runtime Version
+
+The library version is available at runtime via `com.helger.diver.CDiverVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via `BuildVersionInfo` (ph-commons 12.9.2+) from `ph-diver-api/src/main/resources/ph-diver-version.properties`. That file is filtered by Maven (`${project.version}`, `${maven.build.timestamp}`); `ph-diver-api/pom.xml` filters all `*.properties` resources, so do not add `.properties` files there containing `${...}` or `@...@` that must stay literal.
