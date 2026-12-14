@@ -42,6 +42,11 @@ DVRCoordinate coord = DVRCoordinate.parseOrThrow ("com.ecosio:invoice-rules:1.2.
 
 // Safe parsing (returns null on invalid input)
 DVRCoordinate coord = DVRCoordinate.parseOrNull ("com.ecosio:invoice-rules:1.2.0");
+
+// From the version independent group ID and artifact ID
+DVRGroupArtifact ga = new DVRGroupArtifact ("com.ecosio", "invoice-rules");
+DVRCoordinate coord = ga.getWithVersion ("1.2.0");
+DVRCoordinate coord = ga.getWithVersionLatest ();
 ```
 
 ## Using Repositories
@@ -408,9 +413,11 @@ Alternate usage as a Maven BOM in the `<dependencyManagement>` section:
 
 # News and Noteworthy
 
-v4.5.1 - work in progress
+v4.6.0 - work in progress
 * Requires at least ph-commons 12.9.2
 * Added the new class `CDiverVersion` in `ph-diver-api` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-diver-version.properties`
+* Added the new class `DVRGroupArtifact` (with the read-only interface `IDVRGroupArtifact`) holding only the group ID and the artifact ID. Its `getWithVersion` methods create a `DVRCoordinate`
+* `IDVRCoordinate` now extends `IDVRGroupArtifact`
 
 v4.5.0 - 2026-11-28
 * Added `IRepoStorageBase.readHashValue (RepoStorageKey)` to read only the stored hash value of a resource without reading its content.

@@ -40,7 +40,7 @@ Dependencies flow left-to-right: `api` <- `repo` <- `repo-config` <- `repo-http`
 
 ## Architecture
 
-**Core concept:** A `DVRCoordinate` (groupID:artifactID:version[:classifier]) identifies any versioned artefact. Repositories store and retrieve artefacts by coordinate.
+**Core concept:** A `DVRCoordinate` (groupID:artifactID:version[:classifier]) identifies any versioned artefact. Repositories store and retrieve artefacts by coordinate. `DVRGroupArtifact` (since 4.6.0) holds only groupID and artifactID and creates a `DVRCoordinate` via `getWithVersion`; `IDVRCoordinate` extends `IDVRGroupArtifact`.
 
 **Repository layer:**
 - `IRepoStorageBase` -> `IRepoStorage` -> `IRepoStorageWithToc` (interface hierarchy)

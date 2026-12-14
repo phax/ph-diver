@@ -23,7 +23,7 @@ import com.helger.base.version.BuildVersionInfo;
  * Contains the version of the ph-diver library.
  *
  * @author Philip Helger
- * @since 4.5.1
+ * @since 4.6.0
  */
 @Immutable
 public final class CDiverVersion
