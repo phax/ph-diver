@@ -413,7 +413,7 @@ Alternate usage as a Maven BOM in the `<dependencyManagement>` section:
 
 # News and Noteworthy
 
-v4.6.0 - work in progress
+v4.6.0 - 2026-12-15
 * Requires at least ph-commons 12.9.2
 * Added the new class `CDiverVersion` in `ph-diver-api` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-diver-version.properties`
 * Added the new class `DVRGroupArtifact` (with the read-only interface `IDVRGroupArtifact`) holding only the group ID and the artifact ID. Its `getWithVersion` methods create a `DVRCoordinate`
