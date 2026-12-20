@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023-2026 Philip Helger (www.helger.com)
+ * Copyright (C) 2023-2026 Philip Helger & ecosio
  * philip[at]helger[dot]com
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,7 +20,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
-import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -30,7 +32,7 @@ import com.helger.base.enforce.ValueEnforcer;
  * @author Philip Helger
  * @since 1.0.2
  */
-@NotThreadSafe
+@ThreadSafe
 public final class DVRGlobalCoordinateSettings
 {
   public static final int DEFAULT_MIN_LEN = 1;
@@ -41,16 +43,26 @@ public final class DVRGlobalCoordinateSettings
 
   private static final Logger LOGGER = LoggerFactory.getLogger (DVRGlobalCoordinateSettings.class);
 
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+
+  @GuardedBy ("RW_LOCK")
   private static int s_nGroupIDMinLen = DEFAULT_MIN_LEN;
+  @GuardedBy ("RW_LOCK")
   private static int s_nGroupIDMaxLen = DEFAULT_GROUP_ID_MAX_LEN;
 
+  @GuardedBy ("RW_LOCK")
   private static int s_nArtifactIDMinLen = DEFAULT_MIN_LEN;
+  @GuardedBy ("RW_LOCK")
   private static int s_nArtifactIDMaxLen = DEFAULT_ARTIFACT_ID_MAX_LEN;
 
+  @GuardedBy ("RW_LOCK")
   private static int s_nVersionMinLen = DEFAULT_MIN_LEN;
+  @GuardedBy ("RW_LOCK")
   private static int s_nVersionMaxLen = DEFAULT_VERSION_MAX_LEN;
 
+  @GuardedBy ("RW_LOCK")
   private static int s_nClassifierMinLen = DEFAULT_MIN_LEN;
+  @GuardedBy ("RW_LOCK")
   private static int s_nClassifierMaxLen = DEFAULT_CLASSIFIER_MAX_LEN;
 
   private DVRGlobalCoordinateSettings ()
@@ -59,94 +71,108 @@ public final class DVRGlobalCoordinateSettings
   @Nonnegative
   public static int getGroupIDMinLen ()
   {
-    return s_nGroupIDMinLen;
+    return RW_LOCK.readLockedInt ( () -> s_nGroupIDMinLen);
   }
 
   @Nonnegative
   public static int getGroupIDMaxLen ()
   {
-    return s_nGroupIDMaxLen;
+    return RW_LOCK.readLockedInt ( () -> s_nGroupIDMaxLen);
   }
 
   public static void setGroupIDMaxLen (@Nonnegative final int nMaxLen)
   {
     ValueEnforcer.isGT0 (nMaxLen, "MaxLen");
-    if (nMaxLen != s_nGroupIDMaxLen)
-    {
-      LOGGER.warn ("Changed the maximum group ID length of DVR Coordinate from " + s_nGroupIDMaxLen + " to " + nMaxLen);
-      s_nGroupIDMaxLen = nMaxLen;
-    }
+    RW_LOCK.writeLocked ( () -> {
+      if (nMaxLen != s_nGroupIDMaxLen)
+      {
+        LOGGER.warn ("Changed the maximum group ID length of DVR Coordinate from " +
+                      s_nGroupIDMaxLen +
+                      " to " +
+                      nMaxLen);
+        s_nGroupIDMaxLen = nMaxLen;
+      }
+    });
   }
 
   @Nonnegative
   public static int getArtifactIDMinLen ()
   {
-    return s_nArtifactIDMinLen;
+    return RW_LOCK.readLockedInt ( () -> s_nArtifactIDMinLen);
   }
 
   @Nonnegative
   public static int getArtifactIDMaxLen ()
   {
-    return s_nArtifactIDMaxLen;
+    return RW_LOCK.readLockedInt ( () -> s_nArtifactIDMaxLen);
   }
 
   public static void setArtifactIDMaxLen (@Nonnegative final int nMaxLen)
   {
     ValueEnforcer.isGT0 (nMaxLen, "MaxLen");
-    if (nMaxLen != s_nArtifactIDMaxLen)
-    {
-      LOGGER.warn ("Changed the maximum artifact ID length of DVR Coordinate from " +
-                   s_nArtifactIDMaxLen +
-                   " to " +
-                   nMaxLen);
-      s_nArtifactIDMaxLen = nMaxLen;
-    }
+    RW_LOCK.writeLocked ( () -> {
+      if (nMaxLen != s_nArtifactIDMaxLen)
+      {
+        LOGGER.warn ("Changed the maximum artifact ID length of DVR Coordinate from " +
+                     s_nArtifactIDMaxLen +
+                     " to " +
+                     nMaxLen);
+        s_nArtifactIDMaxLen = nMaxLen;
+      }
+    });
   }
 
   @Nonnegative
   public static int getVersionMinLen ()
   {
-    return s_nVersionMinLen;
+    return RW_LOCK.readLockedInt ( () -> s_nVersionMinLen);
   }
 
   @Nonnegative
   public static int getVersionMaxLen ()
   {
-    return s_nVersionMaxLen;
+    return RW_LOCK.readLockedInt ( () -> s_nVersionMaxLen);
   }
 
   public static void setVersionMaxLen (@Nonnegative final int nMaxLen)
   {
     ValueEnforcer.isGT0 (nMaxLen, "MaxLen");
-    if (nMaxLen != s_nVersionMaxLen)
-    {
-      LOGGER.warn ("Changed the maximum version length of DVR Coordinate from " + s_nVersionMaxLen + " to " + nMaxLen);
-      s_nVersionMaxLen = nMaxLen;
-    }
+    RW_LOCK.writeLocked ( () -> {
+      if (nMaxLen != s_nVersionMaxLen)
+      {
+        LOGGER.warn ("Changed the maximum version length of DVR Coordinate from " +
+                      s_nVersionMaxLen +
+                      " to " +
+                      nMaxLen);
+        s_nVersionMaxLen = nMaxLen;
+      }
+    });
   }
 
   @Nonnegative
   public static int getClassifierMinLen ()
   {
-    return s_nClassifierMinLen;
+    return RW_LOCK.readLockedInt ( () -> s_nClassifierMinLen);
   }
 
   @Nonnegative
   public static int getClassifierMaxLen ()
   {
-    return s_nClassifierMaxLen;
+    return RW_LOCK.readLockedInt ( () -> s_nClassifierMaxLen);
   }
 
   public static void setClassifierMaxLen (@Nonnegative final int nMaxLen)
   {
     ValueEnforcer.isGT0 (nMaxLen, "MaxLen");
-    if (nMaxLen != s_nClassifierMaxLen)
-    {
-      LOGGER.warn ("Changed the maximum classifier length of DVR Coordinate from " +
-                   s_nClassifierMaxLen +
-                   " to " +
-                   nMaxLen);
-      s_nClassifierMaxLen = nMaxLen;
-    }
+    RW_LOCK.writeLocked ( () -> {
+      if (nMaxLen != s_nClassifierMaxLen)
+      {
+        LOGGER.warn ("Changed the maximum classifier length of DVR Coordinate from " +
+                     s_nClassifierMaxLen +
+                     " to " +
+                     nMaxLen);
+        s_nClassifierMaxLen = nMaxLen;
+      }
+    });
   }
 }

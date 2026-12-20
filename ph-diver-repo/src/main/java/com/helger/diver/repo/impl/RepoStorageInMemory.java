@@ -26,7 +26,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.GuardedBy;
-import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
@@ -49,7 +49,7 @@ import com.helger.diver.repo.toc.RepoTopTocServiceRepoBasedXML;
  *
  * @author Philip Helger
  */
-@ThreadSafe
+@NotThreadSafe ("Content access is locked, but the inherited configuration setters are not synchronised")
 public class RepoStorageInMemory extends AbstractRepoStorageWithToc <RepoStorageInMemory>
 {
   public static final class MaxSizeMap extends CommonsLinkedHashMap <String, byte []>

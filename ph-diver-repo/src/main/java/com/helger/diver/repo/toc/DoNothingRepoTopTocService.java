@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.ESuccess;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -31,6 +32,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @author Philip Helger
  * @since 4.2.0
  */
+@Immutable
 public class DoNothingRepoTopTocService implements IRepoTopTocService
 {
   // Default instance

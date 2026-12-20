@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023-2026 Philip Helger (www.helger.com)
+ * Copyright (C) 2023-2026 Philip Helger & ecosio
  * philip[at]helger[dot]com
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,6 +19,7 @@ package com.helger.diver.api.version;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -30,6 +31,7 @@ import com.helger.base.version.Version;
  * @author Philip Helger
  * @since 1.2.0
  */
+@Immutable
 public class DVRPseudoVersion implements IDVRPseudoVersion
 {
   private final String m_sID;

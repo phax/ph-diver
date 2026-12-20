@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023-2026 Philip Helger
+ * Copyright (C) 2023-2026 Philip Helger & ecosio
  * philip[at]helger[dot]com
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringHelper;
 import com.helger.diagnostics.error.SingleError;
 import com.helger.diagnostics.error.list.ErrorList;
@@ -37,6 +38,7 @@ import com.helger.diver.repo.impl.RepoStorageLocalFileSystem;
  * @author Philip Helger
  * @since 4.3.0
  */
+@Immutable
 public class RepoStorageFactoryLocalFileSystem implements IRepoStorageFactory
 {
   /** The repository type ID */

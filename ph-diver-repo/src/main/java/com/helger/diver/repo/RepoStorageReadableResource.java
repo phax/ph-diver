@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -35,6 +36,7 @@ import com.helger.io.resource.IReadableResource;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("The content object is shared with the caller")
 public class RepoStorageReadableResource implements IReadableResource
 {
   private final RepoStorageKey m_aKey;

@@ -19,6 +19,7 @@ package com.helger.diver.repo;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.base.callback.ICallback;
 import com.helger.base.state.ESuccess;
 
 /**
@@ -27,7 +28,7 @@ import com.helger.base.state.ESuccess;
  *
  * @author Philip Helger
  */
-public interface IRepoStorageAuditor
+public interface IRepoStorageAuditor extends ICallback
 {
   /**
    * Called after a read on a repository

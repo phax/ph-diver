@@ -22,7 +22,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.base.string.StringHelper;
 import com.helger.diver.repo.ERepoDeletable;
@@ -51,6 +53,7 @@ import software.amazon.awssdk.services.s3.model.PutObjectResponse;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("The configuration setters are not synchronised")
 public class RepoStorageS3 extends AbstractRepoStorageWithToc <RepoStorageS3>
 {
   /** The default repo storage type for this kind of repos */
@@ -170,7 +173,12 @@ public class RepoStorageS3 extends AbstractRepoStorageWithToc <RepoStorageS3>
     catch (final Exception ex)
     {
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Failed to read from S3 '" + m_sBucketName + "' / '" + sRealKey + "': " + ex.getMessage ());
+        LOGGER.debug ("Failed to read from S3 '" +
+                      m_sBucketName +
+                      "' / '" +
+                      sRealKey +
+                      "': " +
+                      LogEscapeHelper.getEscaped (ex.getMessage ()));
       return false;
     }
   }
@@ -197,7 +205,12 @@ public class RepoStorageS3 extends AbstractRepoStorageWithToc <RepoStorageS3>
     catch (final Exception ex)
     {
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Failed to read from S3 '" + m_sBucketName + "' / '" + sRealKey + "': " + ex.getMessage ());
+        LOGGER.debug ("Failed to read from S3 '" +
+                      m_sBucketName +
+                      "' / '" +
+                      sRealKey +
+                      "': " +
+                      LogEscapeHelper.getEscaped (ex.getMessage ()));
       return null;
     }
   }

@@ -25,6 +25,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsLinkedHashSet;
 import com.helger.collection.commons.ICommonsOrderedSet;
@@ -69,6 +70,7 @@ import software.amazon.awssdk.services.s3.S3ClientBuilder;
  * @author Philip Helger
  * @since 4.4.0
  */
+@Immutable
 public class RepoStorageFactoryS3 implements IRepoStorageFactory
 {
   /** The repository type ID */

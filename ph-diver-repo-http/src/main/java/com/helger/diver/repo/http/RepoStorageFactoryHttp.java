@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsLinkedHashSet;
@@ -63,6 +64,7 @@ import com.helger.httpclient.HttpClientManager;
  * @author Philip Helger
  * @since 4.4.0
  */
+@Immutable
 public class RepoStorageFactoryHttp implements IRepoStorageFactory
 {
   /** The repository type ID */

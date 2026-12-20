@@ -19,6 +19,8 @@ package com.helger.diver.repo;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.style.ReturnsMutableCopy;
+
 /**
  * Defines an abstract way to read from a chain of repositories.
  *
@@ -57,5 +59,6 @@ public interface IRepoStorageBase
    * @since 4.5.0
    */
   @Nullable
+  @ReturnsMutableCopy
   byte [] readHashValue (@NonNull RepoStorageKey aKey);
 }

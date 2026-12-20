@@ -206,6 +206,7 @@ public class RepoStorageChain implements IRepoStorageBase
   }
 
   @Nullable
+  @ReturnsMutableCopy
   public byte [] readHashValue (@NonNull final RepoStorageKey aKey)
   {
     ValueEnforcer.notNull (aKey, "Key");

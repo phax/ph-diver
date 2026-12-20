@@ -22,6 +22,7 @@ import org.junit.Test;
 
 import com.helger.diver.api.DVRException;
 import com.helger.diver.api.coord.DVRCoordinate;
+import com.helger.unittest.support.TestHelper;
 
 /**
  * Test class for class {@link RepoStorageKeyOfArtefact}.
@@ -49,5 +50,17 @@ public final class RepoStorageKeyOfArtefactTest
 
     aKey = RepoStorageKeyOfArtefact.of (DVRCoordinate.parseOrThrow ("a:b:4"), ".xyz");
     assertEquals ("a/b/4/b-4.xyz", aKey.getPath ());
+  }
+
+  @Test
+  public void testEqualsHashCode () throws DVRException
+  {
+    final DVRCoordinate aCoord = DVRCoordinate.parseOrThrow ("com.ecosio:test-artefact:1.2.0");
+    final RepoStorageKeyOfArtefact aKey = RepoStorageKeyOfArtefact.of (aCoord, ".xml");
+    TestHelper.testDefaultImplementationWithEqualContentObject (aKey, RepoStorageKeyOfArtefact.of (aCoord, ".xml"));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aKey, RepoStorageKeyOfArtefact.of (aCoord, ".xyz"));
+    final DVRCoordinate aCoord2 = DVRCoordinate.parseOrThrow ("com.ecosio:test-artefact:1.2.1");
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aKey,
+                                                                   RepoStorageKeyOfArtefact.of (aCoord2, ".xml"));
   }
 }

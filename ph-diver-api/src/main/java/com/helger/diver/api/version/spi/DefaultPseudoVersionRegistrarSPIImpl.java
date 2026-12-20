@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023-2026 Philip Helger (www.helger.com)
+ * Copyright (C) 2023-2026 Philip Helger & ecosio
  * philip[at]helger[dot]com
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,6 +18,7 @@ package com.helger.diver.api.version.spi;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.diver.api.version.DVRPseudoVersionRegistry;
@@ -30,6 +31,7 @@ import com.helger.diver.api.version.IDVRPseudoVersionRegistry;
  * @since 1.2.0
  */
 @IsSPIImplementation
+@Immutable
 public final class DefaultPseudoVersionRegistrarSPIImpl implements IDVRPseudoVersionRegistrarSPI
 {
   @Deprecated (forRemoval = false)

@@ -413,6 +413,18 @@ Alternate usage as a Maven BOM in the `<dependencyManagement>` section:
 
 # News and Noteworthy
 
+v4.6.1 - work in progress
+* Requires at least ph-commons 12.9.4
+* Updated to AWS SDK 2.61.4
+* `DVRGlobalCoordinateSettings` is now thread-safe: all values are guarded by a read-write lock
+* `RepoStorageInMemory` is now annotated `@NotThreadSafe` instead of `@ThreadSafe`, because the inherited configuration setters (e.g. `setVerifyHashOnRead`, `setAuditor`) are not synchronised. Access to the content stays locked. Configure a storage before sharing it between threads
+* Added the missing thread-safety annotations to all public classes
+* `IRepoStorageAuditor` now extends `ICallback`
+* Exception messages and response bodies received from HTTP and S3 servers are now escaped before they are logged
+* `readHashValue` is now annotated `@ReturnsMutableCopy`
+* The build now runs the forbidden-apis check on all modules
+* All modules now use the same licence header with the joint copyright "Philip Helger & ecosio" (`ph-diver-api` and `ph-diver-repo-config` named Philip Helger alone before)
+
 v4.6.0 - 2026-12-15
 * Requires at least ph-commons 12.9.2
 * Added the new class `CDiverVersion` in `ph-diver-api` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-diver-version.properties`

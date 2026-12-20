@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
@@ -43,6 +44,7 @@ import com.helger.diver.repo.toptoc.jaxb.v10.RepoTopTocType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class RepoTopTocXML
 {
   /**

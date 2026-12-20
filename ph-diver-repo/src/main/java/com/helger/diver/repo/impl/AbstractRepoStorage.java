@@ -29,7 +29,9 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
@@ -59,6 +61,7 @@ import com.helger.security.messagedigest.EMessageDigestAlgorithm;
  * @param <IMPLTYPE>
  *        The real implementation type.
  */
+@NotThreadSafe ("The configuration setters are not synchronised")
 public abstract class AbstractRepoStorage <IMPLTYPE extends AbstractRepoStorage <IMPLTYPE>> implements
                                           IRepoStorage,
                                           IGenericImplTrait <IMPLTYPE>
@@ -192,6 +195,7 @@ public abstract class AbstractRepoStorage <IMPLTYPE extends AbstractRepoStorage 
   }
 
   @Nullable
+  @ReturnsMutableCopy
   public final byte [] readHashValue (@NonNull final RepoStorageKey aKey)
   {
     ValueEnforcer.notNull (aKey, "Key");

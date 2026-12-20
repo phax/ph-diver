@@ -34,10 +34,12 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 import com.helger.base.log.ConditionalLogger;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.diver.repo.ERepoDeletable;
@@ -64,6 +66,7 @@ import com.helger.io.file.FilenameHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("The configuration setters are not synchronised")
 public class RepoStorageHttp extends AbstractRepoStorageWithToc <RepoStorageHttp>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (RepoStorageHttp.class);
@@ -213,7 +216,10 @@ public class RepoStorageHttp extends AbstractRepoStorageWithToc <RepoStorageHttp
     }
     catch (final IOException ex)
     {
-      CONDLOG.warn (() -> "Failed to check for existence on HTTP '" + sURL + "': " + ex.getMessage ());
+      CONDLOG.warn (() -> "Failed to check for existence on HTTP '" +
+                          sURL +
+                          "': " +
+                          LogEscapeHelper.getEscaped (ex.getMessage ()));
       return false;
     }
   }
@@ -242,7 +248,10 @@ public class RepoStorageHttp extends AbstractRepoStorageWithToc <RepoStorageHttp
     }
     catch (final IOException ex)
     {
-      CONDLOG.warn (() -> "Failed to read from HTTP '" + sURL + "': " + ex.getMessage ());
+      CONDLOG.warn (() -> "Failed to read from HTTP '" +
+                          sURL +
+                          "': " +
+                          LogEscapeHelper.getEscaped (ex.getMessage ()));
       return null;
     }
   }
@@ -270,12 +279,17 @@ public class RepoStorageHttp extends AbstractRepoStorageWithToc <RepoStorageHttp
       final byte [] aResponse = m_aHttpClient.execute (aPut, new ResponseHandlerByteArray ());
       if (LOGGER.isDebugEnabled ())
         LOGGER.debug ("HTTP PUT result: " +
-                      (aResponse == null ? null : new String (aResponse, StandardCharsets.UTF_8)));
+                      (aResponse == null ? null
+                                         : LogEscapeHelper.getEscaped (new String (aResponse,
+                                                                                   StandardCharsets.UTF_8))));
       // Ignore the response
     }
     catch (final IOException ex)
     {
-      CONDLOG.warn (() -> "Failed to write to HTTP '" + sURL + "': " + ex.getMessage ());
+      CONDLOG.warn (() -> "Failed to write to HTTP '" +
+                          sURL +
+                          "': " +
+                          LogEscapeHelper.getEscaped (ex.getMessage ()));
       return ESuccess.FAILURE;
     }
 
@@ -303,12 +317,17 @@ public class RepoStorageHttp extends AbstractRepoStorageWithToc <RepoStorageHttp
       final byte [] aResponse = m_aHttpClient.execute (aDelete, new ResponseHandlerByteArray ());
       if (LOGGER.isDebugEnabled ())
         LOGGER.debug ("HTTP DELETE result: " +
-                      (aResponse == null ? null : new String (aResponse, StandardCharsets.UTF_8)));
+                      (aResponse == null ? null
+                                         : LogEscapeHelper.getEscaped (new String (aResponse,
+                                                                                   StandardCharsets.UTF_8))));
       // Ignore the response
     }
     catch (final IOException ex)
     {
-      CONDLOG.warn (() -> "Failed to delete from HTTP '" + sURL + "': " + ex.getMessage ());
+      CONDLOG.warn (() -> "Failed to delete from HTTP '" +
+                          sURL +
+                          "': " +
+                          LogEscapeHelper.getEscaped (ex.getMessage ()));
       return ESuccess.FAILURE;
     }
 

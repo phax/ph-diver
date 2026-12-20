@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023-2026 Philip Helger
+ * Copyright (C) 2023-2026 Philip Helger & ecosio
  * philip[at]helger[dot]com
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,6 +16,7 @@
  */
 package com.helger.diver.repo.config.jaxb;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.diver.repo.config.jaxb.v10.ObjectFactory;
 import com.helger.diver.repo.config.jaxb.v10.RepoConfigType;
@@ -28,6 +29,7 @@ import com.helger.jaxb.GenericJAXBMarshaller;
  * @author Philip Helger
  * @since 4.3.0
  */
+@NotThreadSafe
 public class RepoConfig1Marshaller extends GenericJAXBMarshaller <RepoConfigType>
 {
   /**

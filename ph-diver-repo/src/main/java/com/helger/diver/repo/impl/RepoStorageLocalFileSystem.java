@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.state.ESuccess;
@@ -44,6 +45,7 @@ import com.helger.io.file.FileOperationManager;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("The configuration setters are not synchronised")
 public class RepoStorageLocalFileSystem extends AbstractRepoStorageWithToc <RepoStorageLocalFileSystem>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (RepoStorageLocalFileSystem.class);

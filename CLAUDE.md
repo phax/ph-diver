@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-ph-diver (Philip Helger Digitally Versioned Resources) is a Java library providing access to versioned resources across multiple storage backends: in-memory, local file system, HTTP, and AWS S3. Collaboration with ecosio.
+ph-diver (Philip Helger Digitally Versioned Resources) is a Java library providing access to versioned resources across multiple storage backends: in-memory, local file system, HTTP, and AWS S3. Collaboration with ecosio: every module uses the licence header "Copyright (C) 2023-2026 Philip Helger & ecosio" (`src/etc/license-template.txt` in the root and in some modules; keep them identical), as allowed by the exception in meta ADR-0012.
 
 ## Build Commands
 
@@ -60,6 +60,10 @@ Dependencies flow left-to-right: `api` <- `repo` <- `repo-config` <- `repo-http`
 - JUnit 4 (`@Test` from `org.junit.Test`)
 - Helper: `com.helger.unittest.support.TestHelper` for equals/hashCode contract testing
 - HTTP tests use embedded Jetty
+
+## Forbidden APIs
+
+The root `pom.xml` activates the `forbiddenapis` plugin (signatures from `ph-forbidden-apis`) for all modules, so banned JDK APIs (`String#replace`, `java.util.Properties`, `ByteArrayOutputStream`, `System.out`, ...) fail the build. Use the ph-commons replacements (`StringReplace`, `NonBlocking*`, ...).
 
 ## CI
 

@@ -22,10 +22,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.string.StringHelper;
+import com.helger.base.string.StringReplace;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.diver.api.version.DVRVersion;
@@ -36,6 +38,7 @@ import com.helger.diver.api.version.DVRVersion;
  *
  * @author Philip Helger
  */
+@Immutable
 public class RepoStorageKeyOfArtefact extends RepoStorageKey
 {
   /**
@@ -137,7 +140,10 @@ public class RepoStorageKeyOfArtefact extends RepoStorageKey
     ValueEnforcer.notEmpty (sGroupID, "GroupID");
     ValueEnforcer.notEmpty (sArtifactID, "ArtifactID");
 
-    return sGroupID.replace (GROUP_LEVEL_SEPARATOR, PATH_SEPARATOR) + PATH_SEPARATOR + sArtifactID + PATH_SEPARATOR;
+    return StringReplace.replaceAll (sGroupID, GROUP_LEVEL_SEPARATOR, PATH_SEPARATOR) +
+           PATH_SEPARATOR +
+           sArtifactID +
+           PATH_SEPARATOR;
   }
 
   /**

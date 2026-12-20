@@ -25,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.state.ESuccess;
 import com.helger.base.tostring.ToStringGenerator;
@@ -50,6 +51,7 @@ import com.helger.diver.repo.toc.jaxb.v10.RepoTocType;
  * @param <IMPLTYPE>
  *        The real implementation type.
  */
+@NotThreadSafe ("The configuration setters are not synchronised")
 public abstract class AbstractRepoStorageWithToc <IMPLTYPE extends AbstractRepoStorageWithToc <IMPLTYPE>> extends
                                                  AbstractRepoStorage <IMPLTYPE> implements
                                                  IRepoStorageWithToc

@@ -16,6 +16,7 @@
  */
 package com.helger.diver.repo.toc.jaxb;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.diver.repo.toptoc.jaxb.v10.ObjectFactory;
 import com.helger.diver.repo.toptoc.jaxb.v10.RepoTopTocType;
@@ -27,6 +28,7 @@ import com.helger.jaxb.GenericJAXBMarshaller;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class RepoTopToc1Marshaller extends GenericJAXBMarshaller <RepoTopTocType>
 {
   /**
